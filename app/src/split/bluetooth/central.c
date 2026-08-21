@@ -558,7 +558,9 @@ static uint8_t split_central_chrc_discovery_func(struct bt_conn *conn,
     switch (params->type) {
     case BT_GATT_DISCOVER_CHARACTERISTIC: {
         const struct bt_uuid *chrc_uuid = ((struct bt_gatt_chrc *)attr->user_data)->uuid;
-
+        LOG_DBG("[CHARACTERISTIC] handle %u uuid %s",
+            attr->handle,
+            bt_uuid_str(chrc_uuid));
         if (bt_uuid_cmp(chrc_uuid, BT_UUID_DECLARE_128(ZMK_SPLIT_BT_CHAR_POSITION_STATE_UUID)) ==
             0) {
             LOG_DBG("Found position state characteristic");
